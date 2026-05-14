@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Rituals - Where Beauty Meets Utility</title>
+  
+  <meta name="description" content="Premium Indian kitchenware brand. Crafted for the modern Indian home.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #F3EFE9;
+      --text: #191715;
+      --accent: #B88A44;
+      --secondary: #7A5335;
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: auto; /* Handled by Lenis */
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: var(--font-heading);
+      font-weight: 400;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 1. NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      transition: background-color 0.3s, backdrop-filter 0.3s, border-bottom 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background-color: rgba(245, 240, 232, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .nav-logo {
+      font-size: 2rem;
+      font-family: var(--font-heading);
+    }
+
+    .nav-link {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    /* 2. FRAME SCRUB HERO */
+    .hero-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(20,15,10,0.5) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      z-index: 10;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .hero-small-caps {
+      color: #FFFFFF;
+      letter-spacing: 0.4em;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      padding-bottom: 6px;
+    }
+
+    .hero-headline {
+      font-style: italic;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      white-space: pre-line;
+    }
+
+    .hero-subtext {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 18px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--accent);
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 14px;
+      transition: all 0.4s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn.btn-filled {
+      background: var(--accent);
+      color: white;
+      border: 1px solid var(--accent);
+    }
+
+    .btn.btn-filled:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+    
+    .btn.btn-dark-text {
+      color: var(--text);
+      border-color: var(--text);
+    }
+    .btn.btn-dark-text:hover {
+      background: var(--text);
+      color: white;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .scroll-arrow {
+      margin-top: 0.5rem;
+      font-size: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    #loading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background-color: var(--accent);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s;
+    }
+
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--text);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--accent);
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      transition: opacity 0.5s ease;
+    }
+
+    /* 3. BRAND STATEMENT */
+    .brand-statement {
+      padding: 12rem 2rem;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .brand-statement h2 {
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+      line-height: 1.1;
+    }
+
+    .brand-statement p {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-monogram {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 30rem;
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: rgba(0, 0, 0, 0.03);
+      z-index: 0;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* 4. MARQUEE TICKER */
+    .marquee-container {
+      width: 100%;
+      background-color: var(--text);
+      color: white;
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* 5. FEATURED PRODUCTS */
+    .products-section {
+      padding: 8rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 3rem;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    .product-card {
+      cursor: pointer;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      padding: 1rem;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .product-image {
+      aspect-ratio: 4 / 5;
+      max-height: 250px;
+      background-color: #f8f6f2;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 6px;
+      position: relative;
+    }
+    .product-image img {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+
+    /* HOVER OVERLAY */
+    .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(28, 26, 23, 0.05);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 5;
+    }
+    .product-card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .product-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .product-price {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    /* 6. CRAFT SECTION */
+    .craft-section {
+      padding: 8rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      position: relative;
+    }
+
+    @media (max-width: 900px) {
+      .craft-section {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem;
+        gap: 3rem;
+      }
+    }
+
+    .gold-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 100px;
+      background-color: var(--accent);
+      transform-origin: top;
+    }
+
+    .craft-content h2 {
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .craft-features {
+      list-style: none;
+    }
+
+    .craft-features li {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .craft-features li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      margin-right: 1rem;
+    }
+
+    .craft-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-image: url('craft-feature.png');
+      background-size: cover;
+      background-position: center;
+      border-radius: 8px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+    }
+
+    /* 7. CATEGORIES STRIP */
+    .categories-strip {
+      display: flex;
+      width: 100%;
+      height: 280px;
+    }
+
+    @media (max-width: 800px) {
+      .categories-strip {
+        flex-direction: column;
+        height: auto;
+      }
+    }
+
+    .category-box {
+      flex: 1;
+      background-color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.5s ease;
+      cursor: pointer;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    @media (max-width: 800px) {
+      .category-box {
+        height: 150px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+    }
+
+    .category-box:hover {
+      background-color: var(--secondary);
+    }
+
+    .category-box h3 {
+      color: white;
+      font-size: 1.8rem;
+      font-style: italic;
+    }
+
+    /* 8. ENQUIRY CTA */
+    .enquiry-cta {
+      padding: 10rem 2rem;
+      text-align: center;
+      background: linear-gradient(to bottom, var(--bg) 0%, #EDE8DF 100%);
+    }
+
+    .enquiry-cta h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .enquiry-cta p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 3rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    
+    @media (max-width: 500px) {
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    /* 9. FOOTER */
+    footer {
+      background-color: var(--text);
+      color: white;
+      padding: 6rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 3rem;
+      font-family: var(--font-heading);
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 4rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .gsap-reveal {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+  
+    /* PRODUCT MODAL */
+    .product-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(28, 26, 23, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      overflow: hidden;
+    }
+
+    .product-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .product-modal-content {
+      width: 100%;
+      max-width: 600px;
+      height: 100vh;
+      background: var(--bg);
+      padding: 4rem 3rem;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    @media (max-width: 600px) {
+      .product-modal-content {
+        padding: 4rem 1.5rem;
+      }
+    }
+
+    .product-modal-overlay.active .product-modal-content {
+      transform: translateX(0);
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      font-size: 2.5rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: color 0.3s;
+    }
+    .close-modal-btn:hover { color: var(--accent); }
+
+    .modal-grid { display: flex; flex-direction: column; gap: 2rem; }
+
+    .modal-image-container {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: #EDE8DF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .modal-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .modal-sku { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--secondary); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .modal-title { font-size: 2.5rem; line-height: 1.1; margin-bottom: 1rem; font-style: italic; }
+    .modal-price { font-size: 1.25rem; color: var(--accent); margin-bottom: 2rem; font-weight: 500; }
+    .modal-desc { line-height: 1.6; color: #4A4641; margin-bottom: 2rem; }
+
+    .modal-specs {
+      border-top: 1px solid rgba(0,0,0,0.1);
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+    .spec-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .spec-row:last-child { margin-bottom: 0; }
+
+    .modal-features-container strong { display: block; margin-bottom: 1rem; font-size: 1.1rem;}
+    #modal-features { list-style: none; }
+    #modal-features li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+      color: #4A4641;
+    }
+    #modal-features li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    
+    .product-card {
+        cursor: pointer;
+    }
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-image img {
+        transform: scale(1.05);
+    }
+\n  </style>
+</head>
+<body>
+
+  <div id="loading-bar"></div>
+  <div id="loading-screen">Daily Rituals</div>
+
+  <!-- 1. NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Daily Rituals</div>
+    <div style="display: flex; gap: 2rem; align-items: center;">
+      <a href="index.html" class="nav-link font-heading" style="font-style: italic;">Home</a>
+      <a href="products.html" class="nav-link font-heading" style="font-style: italic;">Products</a>
+    </div>
+  </nav>
+
+  <!-- 2. FRAME SCRUB HERO -->
+  <div class="hero-container" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="hero-text">
+      <span class="hero-small-caps">Premium Home Essentials</span>
+      <h1 class="hero-headline">Where Beauty<br>Meets Utility.</h1>
+      <p class="hero-subtext">Crafted for the modern Indian home.</p>
+      <a href="#collection" class="btn">Explore the Collection</a>
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      Scroll to Explore
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </div>
+
+  <!-- 3. BRAND STATEMENT -->
+  <section class="brand-statement gsap-reveal">
+    <h2>Elevating Everyday Kitchen Rituals</h2>
+    <p>In every home, the kitchen is where love and creativity come alive. Created for the modern Indian home, Daily Rituals turns simple habits into elevated rituals — because the tools you touch every day should feel as exquisite as the meals you create.</p>
+    <div class="logo-monogram">DR</div>
+  </section>
+
+  <!-- 4. MARQUEE TICKER -->
+  <div class="marquee-container">
+    <div class="marquee-content" id="marquee">
+      LEMON SQUEEZER · TEA STRAINER · PEELER · WHISK · GRATER · JHARA · SCOOPER · TONGS · CHOPSTICKS · SNACKS SERVER · DAILY RITUALS · 
+      LEMON SQUEEZER · TEA STRAINER · PEELER · WHISK · GRATER · JHARA · SCOOPER · TONGS · CHOPSTICKS · SNACKS SERVER · DAILY RITUALS · 
+    </div>
+  </div>
+
+  <!-- 5. FEATURED PRODUCTS -->
+  <section id="collection" class="products-section">
+    <div class="section-header gsap-reveal">
+      <h2>The Collection</h2>
+      <p>Stainless Steel · PVD Finish · Handcrafted</p>
+    </div>
+    <div class="products-grid">
+      <!-- Generated via JS -->
+    </div>
+  </section>
+
+  <!-- 5.5 SECOND FRAME SCRUB -->
+  <div class="hero-container" id="hero2" style="height: 100vh;">
+    <canvas id="hero-canvas2" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="hero-text2">
+      <h2 class="hero-headline" style="font-size: clamp(32px, 5vw, 64px);">The Art of the Craft.</h2>
+    </div>
+  </div>
+
+  <!-- 6. CRAFT SECTION -->
+  <section class="craft-section">
+    <div class="gold-line" id="craft-line"></div>
+    <div class="craft-content" id="craft-left">
+      <h2 class="font-heading" style="font-style: italic;">Stainless Steel. PVD Finish.<br>Built to Last.</h2>
+      <ul class="craft-features">
+        <li>Food-safe 304 stainless steel</li>
+        <li>PVD coating — rust and scratch resistant</li>
+        <li>Designed for the modern Indian kitchen</li>
+      </ul>
+    </div>
+    <div class="craft-image-container" id="craft-right">
+      <div class="craft-image"></div>
+    </div>
+  </section>
+
+  <!-- 7. CATEGORIES STRIP -->
+  <section class="categories-strip">
+    <div class="category-box"><h3>Prep Tools</h3></div>
+    <div class="category-box"><h3>Strainers & Filters</h3></div>
+    <div class="category-box"><h3>Serving & Plating</h3></div>
+    <div class="category-box"><h3>Children's Collection</h3></div>
+  </section>
+
+  <!-- 8. ENQUIRY CTA -->
+  <section class="enquiry-cta" id="cta-section">
+    <h2 class="gsap-reveal">Ready to elevate your kitchen?</h2>
+    <p class="gsap-reveal">Reach out for wholesale enquiries, bulk orders, or gifting.</p>
+    <div class="cta-buttons gsap-reveal" style="transition-delay: 0.2s;">
+      <a href="#" class="btn btn-filled">WhatsApp Us</a>
+      <a href="#" class="btn btn-dark-text" style="border: 1px solid var(--accent);">Send Enquiry</a>
+    </div>
+  </section>
+
+  
+  <!-- PRODUCT MODAL -->
+  <div class="product-modal-overlay" id="product-modal">
+    <div class="product-modal-content" data-lenis-prevent>
+      <button class="close-modal-btn" id="close-modal">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-image-container">
+          <img src="" alt="Product Image" id="modal-image" />
+        </div>
+        <div class="modal-info">
+          <p class="modal-sku" id="modal-sku">SKU: DR-000</p>
+          <h2 class="modal-title font-heading" id="modal-title">Product Name</h2>
+          <p class="modal-price" id="modal-price">₹0</p>
+          <p class="modal-desc" id="modal-desc">Description</p>
+          
+          <div class="modal-specs">
+            <div class="spec-row">
+              <strong>Material:</strong> <span id="modal-material">Stainless Steel</span>
+            </div>
+            <div class="spec-row">
+              <strong>Dimensions:</strong> <span id="modal-dimensions">N/A</span>
+            </div>
+          </div>
+
+          <div class="modal-features-container">
+            <strong>Features:</strong>
+            <ul id="modal-features">
+            </ul>
+          </div>
+          
+          <button class="btn btn-filled" style="width: 100%; margin-top: 2rem;">Inquire Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+\n  <!-- 9. FOOTER -->
+  <footer>
+    <div class="footer-brand">Daily Rituals™</div>
+    <div class="footer-tagline">Where Beauty Meets Utility</div>
+    <div class="footer-bottom">
+      © 2025 Daily Rituals. Premium Home Essentials.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
+
+  <script>
+    // --- Products Data ---
+        const productsDataStr = String.raw`[
+  {
+    "product_name": "Lemon Squeezer Heavy Duty, Rose Gold ",
+    "description": "A sculptural press, finished in rose-gold to elevate everyday prep.  Thoughtfully weighted and built to last, it blends daily function with quiet luxury-made to be seen, made to be used. ",
+    "features": "Rose-Gold PVD Finish , Ergonomic grip , Maximum extraction , Rust-resistant ",
+    "dimensions": "22 x 5.8 x 2.5 cm, 265g ",
+    "material": "STAINLESS STEEL ",
+    "price": "989 ",
+    "sku": "DR-LSHRG "
+  },
+  {
+    "product_name": "Lemon Squeezer Heavy Duty, Gold ",
+    "description": "Finished in radiant gold, this citrus press balances boldness with purpose.  Designed to endure and crafted to impress, it lends warmth, weight, and refinement to even the simplest kitchen ritual. ",
+    "features": "Gold PVD Finish , Ergonomic grip , Maximum extraction , Rust-resistant ",
+    "dimensions": "22 x 5.8 x 2.5 cm, 265g ",
+    "material": "STAINLESS STEEL ",
+    "price": "989 ",
+    "sku": "DR-LSHG "
+  },
+  {
+    "product_name": "Squeezer Light, Rose Gold ",
+    "description": "A streamlined silhouette, finished in rose-gold to bring elegance to everyday preparation.  Light in hand and refined in form, it offers a graceful take on a daily essential. ",
+    "features": "Feather-light feel , Balanced leverage , Smooth press action , Easy rinse ",
+    "dimensions": "20.5 x 6.5 x 3.2 cm, 120g ",
+    "material": "STAINLESS STEEL ",
+    "price": "448 ",
+    "sku": "DR-LSLRG "
+  },
+  {
+    "product_name": "Squeezer Light, Gold ",
+    "description": "Clean-lined and luminous, this gold toned citrus press carries ease in every curve.  With a lighter frame and sculptural polish, it lends quiet brilliance to the rhythm of daily prep. ",
+    "features": "Feather-light feel , Balanced leverage , Smooth press action , Easy rinse ",
+    "dimensions": "20.5 x 6.5 x 3.2 cm, 120g ",
+    "material": "STAINLESS STEEL ",
+    "price": "448 ",
+    "sku": "DR-LSLG "
+  },
+  {
+    "product_name": "Tea Strainer Rose Gold ",
+    "description": "Delicate in detail and warm in finish, this rose-gold tea strainer brings intention to the everyday pour.  With its fine mesh and sculpted frame, it filters with ease while elevating the ritual of tea. ",
+    "features": "Fine mesh filter , Restable rim , Slim frame , Easy clean ",
+    "dimensions": "22 x 8.5 x 5 cm, 49g ",
+    "material": "STAINLESS STEEL ",
+    "price": "441 ",
+    "sku": "DR-TSRG "
+  },
+  {
+    "product_name": "Tea Strainer Gold ",
+    "description": "Sculpted in gold, this tea strainer refines the act of pouring with quiet precision.  From morning chai to evening brews, it filters with ease bringing softness and shine to a daily kitchen ritual. ",
+    "features": "Fine mesh filter , Restable rim , Slim frame , Easy clean ",
+    "dimensions": "22 x 8.5 x 5 cm, 49g ",
+    "material": "STAINLESS STEEL ",
+    "price": "441 ",
+    "sku": "DR-TSG "
+  },
+  {
+    "product_name": "Y - Shaped Peeler Rose Gold ",
+    "description": "Streamlined in form and warm in finish, this rose-gold peeler brings grace to everyday prep.  With its sculpted handle and precise blade, it offers comfort, control, and a quiet upgrade to your kitchen ritual. ",
+    "features": "Precision blade , Sculpted handle , One-stroke peel , Anti-slip grip ",
+    "dimensions": "15 x 6 x 1.5 cm, 47g ",
+    "material": "STAINLESS STEEL ",
+    "price": "303 ",
+    "sku": "DR-YPRG "
+  },
+  {
+    "product_name": "Y - Shaped Peeler Gold ",
+    "description": "Sleek and purposeful, this gold-toned peeler blends clarity with character.  Designed to glide with ease, its sculpted shape turns a simple kitchen tool into a piece of lasting refinement. ",
+    "features": "Precision blade , Sculpted handle , One-stroke peel , Anti-slip grip ",
+    "dimensions": "15 x 6 x 1.5 cm, 47g ",
+    "material": "STAINLESS STEEL ",
+    "price": "303 ",
+    "sku": "DR-YPG "
+  },
+  {
+    "product_name": "Straight Peeler Rose Gold ",
+    "description": "Sleek and warm-toned, this rose-gold peeler blends precision with elegance.  Balanced for control and crafted for ease, it turns everyday prep into a refined ritual. ",
+    "features": "Dual-Edge Blade , Easy to Clean , Ergonomic Grip , Anti-slip grip ",
+    "dimensions": "19 x 2 x 2 cm, 41g ",
+    "material": "STAINLESS STEEL ",
+    "price": "303 ",
+    "sku": "DR-YPG "
+  },
+  {
+    "product_name": "Whisk Small, Rose Gold ",
+    "description": "Light in hand yet enduring in build, this rose-gold whisk blends elegance with efficiency.  From whipping cream to stirring sauces, it brings a graceful rhythm to everyday prep. ",
+    "features": "Wire-loop head, Sculpted metal grip, Smooth Operation, Whips with control ",
+    "dimensions": "29.8 x 6.8 x 6.8 cm, 72g ",
+    "material": "STAINLESS STEEL ",
+    "price": "320 ",
+    "sku": "DR-WRG "
+  },
+  {
+    "product_name": "Grater Rose Gold ",
+    "description": "This rose-gold grater brings elegance to everyday prep. With sharp blades and a sleek silhouette, it makes zesting and shredding feel effortless, combining function with refined appeal. ",
+    "features": "Fine grating surface , Slimline frame , Smooth Operation , Everyday prep tool ",
+    "dimensions": "26.5 x 5.6 x 2 cm, 78g ",
+    "material": "STAINLESS STEEL ",
+    "price": "366 ",
+    "sku": "DR-GRRG "
+  },
+  {
+    "product_name": "Whisk (Big) Rose Gold ",
+    "description": "Crafted for finesse and finished in rose gold, this egg beater adds quiet sophistication to your prep.  Built to blend, whip, and fold with ease, it brings refinement to everyday baking. ",
+    "features": "Smooth turning handle , Loop-wire beater , Balanced in motion , Luxe kitchen staple ",
+    "dimensions": "25.6 x 4.8 x 4.8 cm, 65g ",
+    "material": "STAINLESS STEEL ",
+    "price": "366 ",
+    "sku": "DR-EGBRG "
+  },
+  {
+    "product_name": "Jhara (Strainer) Gold ",
+    "description": "Designed for precision and control, this fine-mesh strainer features a sturdy wood-textured grip.  From skicming oil to lifting fritters, it blends performance with timeless appeal. ",
+    "features": "Fine mesh bowl , Long wood-look handle in 3 sizes , Ideal for frying , Heat-safe design ",
+    "dimensions": "Large: 43.5 x 18 x 4 cm 176g  | Medium: 42 x 15 x 3.5 cm 164g | Small: 40 x 13.8 x 3.2 cm 149g ",
+    "material": "STAINLESS STEEL ",
+    "price": "Large: 611  | Medium: 583 | Small: 553 ",
+    "sku": "DR-OS "
+  },
+  {
+    "product_name": "Soup/Juice Strainer, Gold ",
+    "description": "Gracefully constructed with a fine mesh, these oversized strainers offer balance finesse.  From rinsing grains to sifting flour, they bring precision to everyday kitchen rituals. ",
+    "features": "Wide mesh surface , Available in 2 sizes , Multi-use utility , Gold-toned rim ",
+    "dimensions": "Large: 38.5 x 20 x 3.5 cm 100g | Medium: 34 x 16 x 3.5 cm 80g ",
+    "material": "STAINLESS STEEL ",
+    "price": "Large: 635 | Medium: 544 ",
+    "sku": "DR-SSG "
+  },
+  {
+    "product_name": "Scooper with Trigger Gold ",
+    "description": "Bold in shape and smooth in motion, this gold-toned scooper delivers perfect servings with a single press.  Defined by its sculptural shine, it brings precision to the coldest indulgences. ",
+    "features": "Precision Trigger Control , Sculpted Grip Handle , Seamless Metal Body, Balanced Weight Design ",
+    "dimensions": "18 x 4.8 x 3 cm, 71g ",
+    "material": "STAINLESS STEEL ",
+    "price": "567 ",
+    "sku": "DR-SWTG "
+  },
+  {
+    "product_name": "Scooper with Trigger Black ",
+    "description": "Bold in shape and smooth in motion, this gold-toned scooper delivers perfect servings with a single press.  Defined by its sculptural shine, it brings precision to the coldest indulgences. ",
+    "features": "Precision Trigger Control , Sculpted Grip Handle , Seamless Metal Body , Balanced Weight Design ",
+    "dimensions": "18 x 4.8 x 3 cm, 71g ",
+    "material": "STAINLESS STEEL ",
+    "price": "567 ",
+    "sku": "DR-SWTG "
+  },
+  {
+    "product_name": "Scooper Gold ",
+    "description": "Minimal in form, grounded in function this gold-finished scooper glides through frozen desserts with quiet ease.  Balanced in curve, it blends utility with understated luxury. ",
+    "features": "Matte gold touch , Easy-grip design , Glide-through scooping , Durable finish ",
+    "dimensions": "17.5 x 4.2 x 3.4 cm, 83g ",
+    "material": "ALUMINIUM ",
+    "price": "371 ",
+    "sku": "DR-SG "
+  },
+  {
+    "product_name": "Scooper Black ",
+    "description": "Defined by simplicity and strength, this matte black scooper delivers clean, effortless serves.  Its sculpted profile and satin finish lend modern character to a classic kitchen tool. ",
+    "features": "Matte black touch , Easy-grip design , Glide-through scooping , Durable finish ",
+    "dimensions": "17.5 x 4.2 x 3.4 cm, 83g ",
+    "material": "ALUMINIUM ",
+    "price": "371 ",
+    "sku": "DR-SB "
+  },
+  {
+    "product_name": "Children's Cutlery Fruits ",
+    "description": "Playful in spirit and polished in finish, this golden set pairs daily function with cheerful detail.  Topped with soft-touch icons, each piece brings joy and quiet luxury to small hands. ",
+    "features": "Soft-touch toppers , Rounded edges , Lightweight set , Gift-ready ",
+    "dimensions": "16 x 1 x 1 cm, 25g ",
+    "material": "STAINLESS STEEL ",
+    "price": "595 ",
+    "sku": "DR-CSPG "
+  },
+  {
+    "product_name": "Children's Cutlery Animals ",
+    "description": "Playful in spirit and polished in finish, this golden set pairs daily function with cheerful detail.  Topped with soft-touch icons, each piece brings joy and quiet luxury to small hands. ",
+    "features": "Soft-touch toppers , Rounded edges , Lightweight set , Gift-ready ",
+    "dimensions": "16 x 1 x 1 cm, 30g ",
+    "material": "STAINLESS STEEL ",
+    "price": "595 ",
+    "sku": "DR-CSPG "
+  },
+  {
+    "product_name": "Snacks Server ",
+    "description": "Sculpted in fine mesh and finished in gold and rose-gold tones, these baskets add elegance to everyday plating.  Ideal for fries, small bites, or café-style sides, they bring charm to any setting. ",
+    "features": "Mesh basket body , Elegant plated Gold/Rose Gold finish , Compact and durable , Easy to rinse clean ",
+    "dimensions": "16.5 x 8.8 x 8.8 cm, 140g ",
+    "material": "STAINLESS STEEL ",
+    "price": "663 ",
+    "sku": "DR-FFS "
+  },
+  {
+    "product_name": "Shot Glasses with Tray ",
+    "description": "Vibrant and sculptural, this six-piece shot glass set rests in a curved wooden tray for a striking display.  Each glass holds a unique burst of color beneath crystal clarity that makes every pour feel celebratory. ",
+    "features": "Set of 6 glasses , Curved wooden tray , Colored glass bases , Display-worthy serveware ",
+    "dimensions": "33.8 x 8.5 x 9 cm, 883g ",
+    "material": "WOOD/GLASS ",
+    "price": "1402 ",
+    "sku": "DR-SGWT "
+  },
+  {
+    "product_name": "Reusable Chopsticks ",
+    "description": "Sleek, balanced, and built to last, these reusable chopsticks bring quiet sophistication to the table.  Finished in gold and rose-gold tones, they pair daily utility with a refined dining aesthetic. ",
+    "features": "Gold / Rose-Gold PVD Finish , Reusable and hygienic , Everyday dining essential , Rust-Resistant ",
+    "dimensions": "23.9 x 0.7 x 0.7 cm, 30g ",
+    "material": "STAINLESS STEEL ",
+    "price": "205 ",
+    "sku": "DR-CHPS "
+  },
+  {
+    "product_name": "Buffet Tongs ",
+    "description": "With a hammered grip and polished finish, these sculpted tongs offer a refined way to serve with control and style.  In gold, rose gold, or silver, each piece elevates the buffet with effortless function. ",
+    "features": "Gold/Rose-Gold / Silver PVD Finish , Polished serving ends , Balanced in hand , Textured grip ",
+    "dimensions": "26.5 x 1.5 x 4.5 cm, 136g ",
+    "material": "STAINLESS STEEL ",
+    "price": "593 ",
+    "sku": "DR-BFTNG "
+  },
+  {
+    "product_name": "Serving Tongs ",
+    "description": "A curated set of golden tongs, each shaped for precision and elegance.  From starters to desserts, they blend striking form with everyday function made to elevate any table. ",
+    "features": "Mixed functional shapes , Ergonomic Grip , Lightweight and sturdy , Multi-purpose use ",
+    "dimensions": "23.5 x 1 x 5 cm, 82g ",
+    "material": "STAINLESS STEEL ",
+    "price": "334 ",
+    "sku": "DR-GOTNG "
+  }
+]`;
+    const products = JSON.parse(productsDataStr);
+    
+    const modalOverlay = document.getElementById('product-modal');
+    const btnCloseModal = document.getElementById('close-modal');
+
+    function openModal(prod) {
+      document.getElementById('modal-sku').innerText = 'SKU: ' + prod.sku;
+      document.getElementById('modal-title').innerText = prod.product_name;
+      document.getElementById('modal-price').innerText = '₹' + prod.price;
+      document.getElementById('modal-desc').innerText = prod.description;
+      document.getElementById('modal-material').innerText = prod.material;
+      document.getElementById('modal-dimensions').innerText = prod.dimensions;
+      
+      const featuresList = document.getElementById('modal-features');
+      featuresList.innerHTML = '';
+      const featuresArray = prod.features.split(',');
+      featuresArray.forEach(f => {
+        if(f.trim().length > 0) {
+            let li = document.createElement('li');
+            li.innerText = f.trim();
+            featuresList.appendChild(li);
+        }
+      });
+      
+      const imgElem = document.getElementById('modal-image');
+      const skuClean = prod.sku.trim();
+      
+      // Default to trying SKU.png, fallback to products-image/1.png
+      imgElem.src = `./SKU_Matched_Images/${skuClean}.png`;
+      imgElem.onerror = () => { imgElem.src = './products-image/1.png'; };
+
+      modalOverlay.classList.add('active');
+      lenis.stop();
+    }
+
+    btnCloseModal.addEventListener('click', () => {
+      modalOverlay.classList.remove('active');
+      lenis.start();
+    });
+    
+    modalOverlay.addEventListener('click', (e) => {
+        if(e.target === modalOverlay) {
+            modalOverlay.classList.remove('active');
+            lenis.start();
+        }
+    });
+
+    const productsGrid = document.querySelector('.products-grid');
+    productsGrid.innerHTML = '';
+    products.slice(0, 4).forEach((prod, i) => {
+      const card = document.createElement('div');
+      card.className = 'product-card gsap-reveal-product';
+      
+      const skuClean = prod.sku.trim();
+      const imgPath = `./SKU_Matched_Images/${skuClean}.png`;
+      const fallbackImg = `./products-image/${(i % 30) + 1}.png`;
+      const waMessage = encodeURIComponent(`I am interested in ${prod.product_name} (SKU: ${prod.sku})`);
+      
+      card.innerHTML = `
+        <div class="product-image">
+          <img src="${imgPath}" alt="${prod.product_name}" onerror="this.src='${fallbackImg}'"/>
+          <div class="card-overlay">
+            <button class="btn btn-filled" onclick="event.stopPropagation(); openModal(${JSON.stringify(prod).replace(/"/g, '&quot;')})">Quick View</button>
+            <a href="https://wa.me/918106853161?text=${waMessage}" target="_blank" class="btn btn-whatsapp" onclick="event.stopPropagation();">WhatsApp Inquiry</a>
+          </div>
+        </div>
+        <h3 class="product-title">${prod.product_name}</h3>
+        <p class="product-desc">${prod.description}</p>
+        <p class="product-price">₹${prod.price}</p>
+      `;
+      
+      card.addEventListener('click', () => openModal(prod));
+      productsGrid.appendChild(card);
+    });
+
+    ScrollTrigger.refresh();
+
+
+    // --- Lenis Smooth Scroll ---
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // --- GSAP Setup ---
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Navbar scroll effect
+    ScrollTrigger.create({
+      start: 'top -80',
+      end: 99999,
+      toggleClass: {className: 'scrolled', targets: '#navbar'}
+    });
+
+    // --- General Reveal Animations ---
+    gsap.utils.toArray('.gsap-reveal').forEach(elem => {
+      gsap.fromTo(elem, 
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: elem,
+            start: "top 85%",
+            once: true
+          }
+        }
+      );
+    });
+
+    // Product Stagger Reveal
+    ScrollTrigger.batch(".gsap-reveal-product", {
+      interval: 0.1,
+      batchMax: 5,
+      onEnter: batch => {
+        gsap.fromTo(batch, 
+          { opacity: 0, y: 30, x: (i, el) => (el.getBoundingClientRect().left + el.offsetWidth/2 < window.innerWidth/2 ? -100 : 100) },
+          { opacity: 1, x: 0, y: 0, stagger: 0.15, duration: 1.2, ease: "power4.out", overwrite: true }
+        );
+      },
+      onLeaveBack: batch => {
+        gsap.to(batch, { 
+          opacity: 0, 
+          y: 30, 
+          x: (i, el) => (el.getBoundingClientRect().left + el.offsetWidth/2 < window.innerWidth/2 ? -100 : 100), 
+          stagger: 0.1, 
+          duration: 1, 
+          ease: "power2.in" 
+        });
+      },
+      onEnterBack: batch => {
+        gsap.to(batch, { opacity: 1, x: 0, y: 0, stagger: 0.15, duration: 1.2, ease: "power4.out", overwrite: true });
+      }
+    });
+
+    // Craft Section
+    gsap.fromTo("#craft-left", 
+      { x: -60, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.8, ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".craft-section",
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+    gsap.fromTo("#craft-right", 
+      { x: 60, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.8, ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".craft-section",
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+    gsap.fromTo("#craft-line",
+      { scaleY: 0 },
+      { scaleY: 1, duration: 1, ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".craft-section",
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+
+    // Categories Stagger
+    gsap.fromTo(".category-box",
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".categories-strip",
+          start: "top 85%",
+          once: true
+        }
+      }
+    );
+
+    // CTA Section Scale
+    gsap.fromTo("#cta-section h2",
+      { scale: 0.9, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1, ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#cta-section",
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+
+    // Removed Custom Cursor Logic
+
+    // DR Monogram Parallax
+    gsap.to('.logo-monogram', {
+      y: -150,
+      scrollTrigger: {
+        trigger: '.brand-statement',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1
+      }
+    });
+
+
+    // Marquee infinite linear scroll
+    gsap.to("#marquee", {
+      xPercent: -50,
+      ease: "none",
+      duration: 35,
+      repeat: -1
+    });
+
+    // --- Hero Frame Sequence ---
+    const canvas = document.getElementById("hero-canvas");
+    const context = canvas.getContext("2d");
+    const frameCount = 192;
+    const images = [];
+    const imageSeq = { frame: 0 };
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      renderCanvas();
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    let loadedCount = 0;
+    const loadingBar = document.getElementById("loading-bar");
+    const loadingScreen = document.getElementById("loading-screen");
+    let loadFailed = false;
+    let fallbackImage = new Image();
+
+    const currentFrame = index => `./frames/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`;
+
+    function onImageLoad() {
+      loadedCount++;
+      loadingBar.style.width = (loadedCount / frameCount) * 100 + "%";
+      if (loadedCount === frameCount) {
+        initAnimation();
+      }
+    }
+
+    function initAnimation() {
+      resizeCanvas();
+      
+      setTimeout(() => {
+        loadingScreen.style.opacity = 0;
+        setTimeout(() => loadingScreen.style.display = 'none', 500);
+      }, 500);
+
+      gsap.to(imageSeq, {
+        frame: frameCount - 1,
+        snap: "frame",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "+=2304", // 192 * 12
+          scrub: true,
+          pin: true,
+        },
+        onUpdate: renderCanvas
+      });
+
+      gsap.to(["#hero-text", "#scroll-indicator"], {
+        opacity: 0,
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "+=460",
+          scrub: true,
+        }
+      });
+    }
+
+    function renderCanvas() {
+      let img = images[imageSeq.frame];
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        if (fallbackImage.complete && fallbackImage.naturalWidth > 0) {
+          img = fallbackImage;
+        } else {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          context.fillStyle = "#1C1A17";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+      }
+
+      const hRatio = canvas.width / img.width;
+      const vRatio = canvas.height / img.height;
+      const ratio  = Math.max(hRatio, vRatio);
+      const centerShift_x = (canvas.width - img.width * ratio) / 2;
+      const centerShift_y = (canvas.height - img.height * ratio) / 2;  
+      
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(img, 0,0, img.width, img.height,
+                        centerShift_x, centerShift_y, img.width * ratio, img.height * ratio);
+    }
+
+    // Try loading frames
+    for (let i = 0; i < frameCount; i++) {
+      const img = new Image();
+      img.onload = onImageLoad;
+      img.onerror = () => {
+        if (!loadFailed) {
+          loadFailed = true;
+          console.warn("Frames missing. Attempting fallback...");
+          fallbackImage.src = 'hero.jpg';
+          fallbackImage.onload = () => {
+            images.fill(fallbackImage);
+            loadedCount = frameCount; // Force complete
+            initAnimation();
+          };
+          fallbackImage.onerror = () => {
+            // Even fallback missing
+            images.fill(null);
+            loadedCount = frameCount;
+            initAnimation();
+          }
+        }
+      };
+      img.src = currentFrame(i);
+      images.push(img);
+    }
+
+    // --- Hero Frame Sequence 2 ---
+    const canvas2 = document.getElementById("hero-canvas2");
+    const context2 = canvas2.getContext("2d");
+    const frameCount2 = 192;
+    const images2 = [];
+    const imageSeq2 = { frame: 0 };
+    
+    function resizeCanvas2() {
+      canvas2.width = window.innerWidth;
+      canvas2.height = window.innerHeight;
+      renderCanvas2();
+    }
+    window.addEventListener("resize", resizeCanvas2);
+
+    let loadedCount2 = 0;
+    const currentFrame2 = index => `./frames4/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`;
+
+    function onImageLoad2() {
+      loadedCount2++;
+      if (loadedCount2 === frameCount2) {
+        initAnimation2();
+      }
+    }
+
+    function initAnimation2() {
+      resizeCanvas2();
+
+      gsap.to(imageSeq2, {
+        frame: frameCount2 - 1,
+        snap: "frame",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero2",
+          start: "top top",
+          end: "+=2304",
+          scrub: true,
+          pin: true,
+        },
+        onUpdate: renderCanvas2
+      });
+
+      gsap.to("#hero-text2", {
+        opacity: 0,
+        scrollTrigger: {
+          trigger: "#hero2",
+          start: "top top",
+          end: "+=460",
+          scrub: true,
+        }
+      });
+    }
+
+    function renderCanvas2() {
+      let img = images2[imageSeq2.frame];
+      if (!img || !img.complete || img.naturalWidth === 0) {
+          context2.clearRect(0, 0, canvas2.width, canvas2.height);
+          context2.fillStyle = "#1C1A17";
+          context2.fillRect(0, 0, canvas2.width, canvas2.height);
+          return;
+      }
+
+      const hRatio = canvas2.width / img.width;
+      const vRatio = canvas2.height / img.height;
+      const ratio  = Math.max(hRatio, vRatio);
+      const centerShift_x = (canvas2.width - img.width * ratio) / 2;
+      const centerShift_y = (canvas2.height - img.height * ratio) / 2;  
+      
+      context2.clearRect(0, 0, canvas2.width, canvas2.height);
+      context2.drawImage(img, 0,0, img.width, img.height,
+                        centerShift_x, centerShift_y, img.width * ratio, img.height * ratio);
+    }
+
+    for (let i = 0; i < frameCount2; i++) {
+      const img = new Image();
+      img.onload = onImageLoad2;
+      img.onerror = () => { loadedCount2++; if(loadedCount2 === frameCount2) initAnimation2(); };
+      img.src = currentFrame2(i);
+      images2.push(img);
+    }
+
+  </script>
+</body>
+</html>
